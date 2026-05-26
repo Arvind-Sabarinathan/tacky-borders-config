@@ -1,0 +1,63 @@
+# watch_config_changes: Automatically reload borders whenever the config file is modified.
+watch_config_changes: True
+
+# enable_logging: Log messages (info, warnings, and errors) to a file.
+# NOTE: Changes require an application restart to take effect.
+enable_logging: True
+
+# rendering_backend: Type of renderer. Supported values:
+#   - V2: A more complex, feature-rich renderer. Available in v1.2.0 and above.
+#   - Legacy: A simpler, more limited renderer. Available in v0.1.0 and above.
+#
+# NOTE: Performance between the two may vary system-to-system. Choose whichever works best.
+rendering_backend: V2
+
+# Global configuration options
+global:
+  # border_width: Width of the border (in pixels)
+  border_width: 2
+
+  # border_offset: Offset of the border from the window edges (in pixels)
+  #   - Negative values shrink the border inwards
+  #   - Positive values expand the border outwards
+  border_offset: 0
+
+  # border-radius: Radius of the border's corners. Supported values:
+  #   - Auto: Automatically determine the radius
+  #   - Square: Sharp corners (radius = 0)
+  #   - Round: Fully rounded corners
+  #   - RoundSmall: Slightly rounded corners
+  #   - Or specify any numeric value for a custom radius
+  border_radius: 7
+
+  # border_z_order: Z-order of the border relative to its window. Supported values:
+  #   - AboveWindow: Place the border above its window
+  #   - BelowWindow: Place the border below its window
+  border_z_order: AboveWindow
+
+  # initialize_delay: Time (in ms) before the border appears after opening a new window
+  initialize_delay: 200
+
+  # unminimize_delay: Time (in ms) before the border appears after unminimizing a window
+  unminimize_delay: 150
+
+  active_color: "#b7c2e9"
+  inactive_color: "#b7c2e9"
+
+# Per-application configuration overrides
+window_rules:
+  - match: Class
+    name: "Windows.UI.Core.CoreWindow"
+    enabled: False
+
+  - match: Class
+    name: "XamlExplorerHostIslandWindow"
+    enabled: False
+
+  - match: Process
+    name: "tacky-borders"
+    enabled: False
+
+  - match: Title
+    name: "Picture-in-Picture"
+    enabled: False
